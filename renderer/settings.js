@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const on = $('on'), token = $('token'), state = $('state');
+const on = $('on'), token = $('token'), state = $('state'), win = $('win');
 let S = null, probeT = 0;
 
 async function probe() {
@@ -25,10 +25,28 @@ async function load() {
   $('tokenHint').textContent = S.dbTokenHint;
   on.checked = c.dynamicBar;
   token.value = c.dynamicBarToken || '';
+  // Windows key option: Windows only
+  $('winSection').hidden = api.platform !== 'win32';
+  $('keysHeading').textContent = S.keysHeading;
+  $('winToggle').textContent = S.winToggle;
+  $('winDesc').textContent = S.winDesc;
+  win.checked = c.winKey;
+  paintWin(c.winKeyActive);
   paint();
 }
 
+function paintWin(active) {
+  const bad = win.checked && !active;
+  $('winState').hidden = !bad;
+  if (bad) $('winState').querySelector('span').textContent = S.winInactive;
+}
+
 on.addEventListener('change', () => { api.set({ dynamicBar: on.checked }); paint(); });
+win.addEventListener('change', async () => {
+  await api.set({ winKey: win.checked });
+  const c = await api.get();
+  paintWin(c.winKeyActive);
+});
 token.addEventListener('input', () => {
   api.set({ dynamicBarToken: token.value });
   clearTimeout(probeT);

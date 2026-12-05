@@ -6,7 +6,15 @@
   <link rel="stylesheet" href="settings.css">
 </head>
 <body>
-  <h2 id="heading"></h2>
+  <section id="winSection" hidden>
+    <h2 id="keysHeading"></h2>
+    <label class="opt">
+      <input type="checkbox" id="win">
+      <div><b id="winToggle"></b><span id="winDesc"></span></div>
+    </label>
+    <div id="winState" hidden><i></i><span></span></div>
+  </section>
+  <h2 id="heading" class="second"></h2>
   <label class="opt">
     <input type="checkbox" id="on">
     <div><b id="toggle"></b><span id="desc"></span></div>

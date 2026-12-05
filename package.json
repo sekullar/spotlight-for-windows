@@ -1,6 +1,6 @@
 {
   "name": "spotlight-clone",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A macOS Spotlight-style launcher and file search for Windows and macOS, built with Electron",
   "main": "main.js",
   "license": "MIT",
@@ -9,6 +9,9 @@
     "start": "electron .",
     "dist": "electron-builder"
   },
+  "dependencies": {
+    "koffi": "^2.16.4"
+  },
   "devDependencies": {
     "electron": "^33.0.0",
     "electron-builder": "^25.0.0"
@@ -16,7 +19,8 @@
   "build": {
     "appId": "com.example.spotlightclone",
     "productName": "Spotlight Clone",
-    "files": ["main.js", "preload.js", "preload-settings.js", "i18n.js", "renderer/**/*", "package.json"],
+    "files": ["main.js", "winkey.js", "preload.js", "preload-settings.js", "i18n.js", "renderer/**/*", "package.json"],
+    "asarUnpack": ["node_modules/koffi/**"],
     "win": { "target": "nsis" },
     "mac": { "target": "dmg" }
   }

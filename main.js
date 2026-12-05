@@ -5,6 +5,7 @@ const os = require('os');
 const http = require('http');
 const crypto = require('crypto');
 const STRINGS = require('./i18n');
+const winkey = require('./winkey');
 const fsp = fs.promises;
 
 // ---- Settings -------------------------------------------------------------
@@ -16,14 +17,16 @@ const BAR = 64;
 const isMac = process.platform === 'darwin';
 const isWin = process.platform === 'win32';
 
-let win, tray;
+let win, tray, idleT;
+const IDLE_DESTROY_MS = 60000;
+const alive = () => !!win && !win.isDestroyed();
 let index = [];
 let usage = {};
 let scanning = false;
 let scanCount = 0;
 let lastH = 0;
 let lang = 'en';
-let settings = { dynamicBar: false, dynamicBarToken: '' };
+let settings = { dynamicBar: false, dynamicBarToken: '', winKey: false };
 let settingsWin;
 const iconCache = new Map();
 const dataFile = (n) => path.join(app.getPath('userData'), n);
@@ -38,13 +41,14 @@ async function loadSettings() {
     if (STRINGS[s.lang]) lang = s.lang;
     if (typeof s.dynamicBar === 'boolean') settings.dynamicBar = s.dynamicBar;
     if (typeof s.dynamicBarToken === 'string') settings.dynamicBarToken = s.dynamicBarToken.slice(0, 200);
+    if (typeof s.winKey === 'boolean') settings.winKey = s.winKey;
   } catch {}
 }
 function setLang(code) {
   lang = code;
   saveSettings();
   if (tray) tray.setToolTip(T().tooltip);
-  if (win) win.webContents.send('lang');
+  if (alive()) win.webContents.send('lang');
   if (settingsWin && !settingsWin.isDestroyed()) settingsWin.webContents.send('lang');
 }
 
@@ -114,7 +118,7 @@ async function scan() {
   const items = [];
   const seenApps = new Set();
   let last = 0;
-  const send = (phase, done = false) => win && win.webContents.send('scan', { phase, count: scanCount, done });
+  const send = (phase, done = false) => alive() && win.webContents.send('scan', { phase, count: scanCount, done });
   const push = (it) => {
     if (it.kind === 'app') {
       const k = norm(it.name);
@@ -237,12 +241,22 @@ function createWindow() {
     backgroundColor: isWin ? '#00000000' : undefined,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true },
   });
-  win.setAlwaysOnTop(true, 'screen-saver');
-  win.loadFile(path.join(__dirname, 'renderer/index.html'));
-  win.on('blur', () => { if (win.isVisible()) win.hide(); });
+  const w = win;
+  w.setAlwaysOnTop(true, 'screen-saver');
+  w.loadFile(path.join(__dirname, 'renderer/index.html'));
+  w.on('blur', () => { if (w.isVisible()) w.hide(); });
+  // Hidden for a while: destroy the renderer so the idle app only keeps the tray + index (saves ~60-80 MB)
+  w.on('hide', () => {
+    clearTimeout(idleT);
+    idleT = setTimeout(() => { if (alive() && win === w && !w.isVisible()) w.destroy(); }, IDLE_DESTROY_MS);
+  });
+  w.on('show', () => clearTimeout(idleT));
+  w.on('closed', () => { if (win === w) win = null; });
+  return new Promise((resolve) => w.webContents.once('did-finish-load', resolve));
 }
 
-function showBar() {
+async function showBar() {
+  if (!alive()) await createWindow();
   const d = screen.getDisplayNearestPoint(screen.getCursorScreenPoint());
   const { x, y, width, height } = d.workArea;
   lastH = BAR;
@@ -293,12 +307,13 @@ ipcMain.on('resize', (_, h) => {
   h = Math.max(BAR, Math.round(h));
   if (h === lastH) return;
   lastH = h;
+  if (!alive()) return;
   const b = win.getBounds();
   win.setBounds({ x: b.x, y: b.y, width: WIDTH, height: h });
 });
-ipcMain.on('hide', () => win.hide());
+ipcMain.on('hide', () => { if (alive()) win.hide(); });
 function openResult(r, mode) {
-  win.hide();
+  if (alive()) win.hide();
   if (r.kind === 'calc') clipboard.writeText(String(r.value));
   else if (r.kind === 'web') shell.openExternal(r.url);
   else if (r.kind === 'cmd') { r.action === 'quit' ? app.quit() : scan(); }
@@ -426,7 +441,7 @@ const dynBarRunning = async () => (await dynBarRequest('GET', '/', null, 500)).b
 
 // Hotkey / tray / second launch: Dynamic Bar if it is there, otherwise the normal bar
 async function summon() {
-  if (win.isVisible()) return win.hide();
+  if (alive() && win.isVisible()) return win.hide();
   if (settings.dynamicBar && (await dynBarRequest('POST', '/search', { mode: 'toggle' })).ok) return;
   showBar();
 }
@@ -461,8 +476,14 @@ function openSettings() {
   w.webContents.on('console-message', (_, level, msg, line) => { if (level >= 3) logLine('settings page error:', msg, 'line', line); });
   w.loadFile(path.join(__dirname, 'renderer/settings.html'));
 }
-ipcMain.handle('cfg:get', () => ({ ...settings, strings: T() }));
+// Windows key opens Spotlight (instead of the Start menu). Off by default; the hook only exists while the setting is on.
+function applyWinKey() {
+  if (isWin && settings.winKey) winkey.start(summon);
+  else winkey.stop();
+}
+ipcMain.handle('cfg:get', () => ({ ...settings, winKeyActive: winkey.active(), strings: T() }));
 ipcMain.handle('cfg:set', (_, p) => {
+  if (p && typeof p.winKey === 'boolean') { settings.winKey = p.winKey; applyWinKey(); }
   if (p && typeof p.dynamicBar === 'boolean') settings.dynamicBar = p.dynamicBar;
   if (p && typeof p.dynamicBarToken === 'string') settings.dynamicBarToken = p.dynamicBarToken.trim().slice(0, 200);
   saveSettings();
@@ -514,7 +535,6 @@ else app.on('second-instance', summon);
 app.whenReady().then(async () => {
   if (isMac) app.dock.hide();
   await loadSettings();
-  createWindow();
   createTray();
 
   let cached = false;
@@ -527,12 +547,11 @@ app.whenReady().then(async () => {
   if (!cached) setAutostart(true);   // first run: launch at startup (can be turned off in the tray menu)
   if (!globalShortcut.register(SHORTCUT, summon)) globalShortcut.register('Control+Space', summon);
   startApi();
+  applyWinKey();
 
-  win.webContents.once('did-finish-load', () => {
-    if (!cached) showBar();   // first run: show the bar so the initial scan is visible
-    scan();
-  });
+  if (!cached) showBar();   // first run: show the bar so the initial scan is visible
+  scan();
 });
 
 app.on('window-all-closed', (e) => e.preventDefault());
-app.on('will-quit', () => { globalShortcut.unregisterAll(); removeLink(); });
+app.on('will-quit', () => { globalShortcut.unregisterAll(); winkey.stop(); removeLink(); });
