@@ -6,6 +6,7 @@ const http = require('http');
 const crypto = require('crypto');
 const STRINGS = require('./i18n');
 const winkey = require('./winkey');
+const hubbridge = require('./hubbridge');
 const fsp = fs.promises;
 
 // ---- Settings -------------------------------------------------------------
@@ -26,7 +27,7 @@ let scanning = false;
 let scanCount = 0;
 let lastH = 0;
 let lang = 'en';
-let settings = { dynamicBar: false, dynamicBarToken: '', winKey: false };
+let settings = { dynamicBar: false, dynamicBarToken: '', winKey: false, hubEmbed: false };
 let settingsWin;
 const iconCache = new Map();
 const dataFile = (n) => path.join(app.getPath('userData'), n);
@@ -42,6 +43,7 @@ async function loadSettings() {
     if (typeof s.dynamicBar === 'boolean') settings.dynamicBar = s.dynamicBar;
     if (typeof s.dynamicBarToken === 'string') settings.dynamicBarToken = s.dynamicBarToken.slice(0, 200);
     if (typeof s.winKey === 'boolean') settings.winKey = s.winKey;
+    if (typeof s.hubEmbed === 'boolean') settings.hubEmbed = s.hubEmbed;
   } catch {}
 }
 function setLang(code) {
@@ -50,6 +52,7 @@ function setLang(code) {
   if (tray) tray.setToolTip(T().tooltip);
   if (alive()) win.webContents.send('lang');
   if (settingsWin && !settingsWin.isDestroyed()) settingsWin.webContents.send('lang');
+  hubbridge.emit('lang');
 }
 
 // ---- Helpers --------------------------------------------------------------
@@ -462,6 +465,7 @@ const logLine = (...a) => fsp.appendFile(dataFile('log.txt'), new Date().toISOSt
 process.on('uncaughtException', (e) => logLine('uncaughtException', e && e.stack));
 
 function openSettings() {
+  if (settings.hubEmbed && hubbridge.hubConnected()) return;
   logLine('openSettings', settingsWin && !settingsWin.isDestroyed() ? 'existing' : 'new');
   if (settingsWin && !settingsWin.isDestroyed()) return surface(settingsWin);
   settingsWin = new BrowserWindow({
@@ -482,14 +486,51 @@ function applyWinKey() {
   else winkey.stop();
 }
 ipcMain.handle('cfg:get', () => ({ ...settings, winKeyActive: winkey.active(), strings: T() }));
-ipcMain.handle('cfg:set', (_, p) => {
+function cfgSet(p) {
   if (p && typeof p.winKey === 'boolean') { settings.winKey = p.winKey; applyWinKey(); }
+  if (p && typeof p.hubEmbed === 'boolean') { settings.hubEmbed = p.hubEmbed; applyHub(); }
   if (p && typeof p.dynamicBar === 'boolean') settings.dynamicBar = p.dynamicBar;
   if (p && typeof p.dynamicBarToken === 'string') settings.dynamicBarToken = p.dynamicBarToken.trim().slice(0, 200);
   saveSettings();
   syncLink();
-});
+}
+ipcMain.handle('cfg:set', (_, p) => cfgSet(p));
 ipcMain.handle('cfg:probe', () => dynBarRunning());
+
+// ---- Sentinel Hub köprüsü ---------------------------------------------------
+// "Sentinel Hub'ın içinde çalış" açıkken arayüz Hub'ın penceresinde gösterilir (bkz. hubbridge.js).
+// Hub bağlıyken ayarlar kendi penceresini açmaz; Hub bağlı değilse normal pencere açılır.
+const hubHandlers = {
+  search: (_, q) => search(q),
+  state: () => ({ scanning, count: scanCount }),
+  strings: () => T(),
+  icon: (_, p) => getIcon(p),
+  open: (_, r, mode) => openResult(r, mode),
+  'cfg:get': () => ({ ...settings, winKeyActive: winkey.active(), strings: T() }),
+  'cfg:set': (_, p) => cfgSet(p),
+  'cfg:probe': () => dynBarRunning(),
+  resize: () => {},
+  hide: () => {},
+};
+let hubStopT;
+async function applyHub() {
+  clearTimeout(hubStopT);
+  if (settings.hubEmbed) {
+    try {
+      await hubbridge.start({
+        appId: 'spotlight', title: 'Spotlight', version: app.getVersion(), root: __dirname, handlers: hubHandlers,
+        pages: {
+          settings: { title: 'Spotlight', dir: 'renderer', html: 'settings.html', width: 460, height: 420,
+            api: { platform: process.platform, get: ['invoke', 'cfg:get'], set: ['invoke', 'cfg:set'], probe: ['invoke', 'cfg:probe'], onLang: ['on', 'lang'] } },
+        },
+      });
+    } catch (e) { logLine('hub bridge start failed', e && e.message); }
+  } else {
+    // Ayar sayfası kendi içinden kapatılmış olabilir; yanıt dönebilsin diye durdurmayı biraz geciktir
+    clearTimeout(hubStopT);
+    hubStopT = setTimeout(() => { if (!settings.hubEmbed) hubbridge.stop(); }, 2000);
+  }
+}
 
 // ---- Background: tray icon, launch at startup, language menu ---------------
 function trayIcon() {
@@ -548,10 +589,11 @@ app.whenReady().then(async () => {
   if (!globalShortcut.register(SHORTCUT, summon)) globalShortcut.register('Control+Space', summon);
   startApi();
   applyWinKey();
+  applyHub();
 
   if (!cached) showBar();   // first run: show the bar so the initial scan is visible
   scan();
 });
 
 app.on('window-all-closed', (e) => e.preventDefault());
-app.on('will-quit', () => { globalShortcut.unregisterAll(); winkey.stop(); removeLink(); });
+app.on('will-quit', () => { globalShortcut.unregisterAll(); winkey.stop(); removeLink(); hubbridge.stop(); });

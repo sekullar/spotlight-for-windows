@@ -30,6 +30,10 @@ async function load() {
   $('keysHeading').textContent = S.keysHeading;
   $('winToggle').textContent = S.winToggle;
   $('winDesc').textContent = S.winDesc;
+  $('hubHeading').textContent = S.hubHeading;
+  $('hubToggle').textContent = S.hubToggle;
+  $('hubDesc').textContent = S.hubDesc;
+  $('hub').checked = !!c.hubEmbed;
   win.checked = c.winKey;
   paintWin(c.winKeyActive);
   paint();
@@ -41,6 +45,7 @@ function paintWin(active) {
   if (bad) $('winState').querySelector('span').textContent = S.winInactive;
 }
 
+$('hub').addEventListener('change', () => api.set({ hubEmbed: $('hub').checked }));
 on.addEventListener('change', () => { api.set({ dynamicBar: on.checked }); paint(); });
 win.addEventListener('change', async () => {
   await api.set({ winKey: win.checked });
