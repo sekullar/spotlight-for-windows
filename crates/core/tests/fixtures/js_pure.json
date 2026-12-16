@@ -1,0 +1,1590 @@
+{
+ "score": [
+  {
+   "n": "chrome",
+   "q": "c",
+   "v": 90
+  },
+  {
+   "n": "chrome",
+   "q": "ch",
+   "v": 90
+  },
+  {
+   "n": "chrome",
+   "q": "chrome",
+   "v": 100
+  },
+  {
+   "n": "chrome",
+   "q": "chr",
+   "v": 90
+  },
+  {
+   "n": "chrome",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "chrome",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "c",
+   "v": 75
+  },
+  {
+   "n": "google chrome",
+   "q": "ch",
+   "v": 75
+  },
+  {
+   "n": "google chrome",
+   "q": "chrome",
+   "v": 75
+  },
+  {
+   "n": "google chrome",
+   "q": "chr",
+   "v": 75
+  },
+  {
+   "n": "google chrome",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "ee",
+   "v": 31
+  },
+  {
+   "n": "google chrome",
+   "q": "gl",
+   "v": 60
+  },
+  {
+   "n": "google chrome",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "google chrome",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "c",
+   "v": 75
+  },
+  {
+   "n": "my-chrome",
+   "q": "ch",
+   "v": 75
+  },
+  {
+   "n": "my-chrome",
+   "q": "chrome",
+   "v": 75
+  },
+  {
+   "n": "my-chrome",
+   "q": "chr",
+   "v": 75
+  },
+  {
+   "n": "my-chrome",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "my-chrome",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "c",
+   "v": 60
+  },
+  {
+   "n": "xchromex",
+   "q": "ch",
+   "v": 60
+  },
+  {
+   "n": "xchromex",
+   "q": "chrome",
+   "v": 60
+  },
+  {
+   "n": "xchromex",
+   "q": "chr",
+   "v": 60
+  },
+  {
+   "n": "xchromex",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "xchromex",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "c",
+   "v": 75
+  },
+  {
+   "n": "visual studio code",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "vsc",
+   "v": 27
+  },
+  {
+   "n": "visual studio code",
+   "q": "vs",
+   "v": 31
+  },
+  {
+   "n": "visual studio code",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "ist",
+   "v": 31
+  },
+  {
+   "n": "visual studio code",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "visual studio code",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "c",
+   "v": 90
+  },
+  {
+   "n": "calculator",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "cal",
+   "v": 90
+  },
+  {
+   "n": "calculator",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "calculator",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "c",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "hesap",
+   "v": 90
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "ee",
+   "v": 31
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "mkn",
+   "v": 27
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "hesap makinesi",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "c",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "ist",
+   "v": 90
+  },
+  {
+   "n": "istanbul",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "istanbul",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "c",
+   "v": 90
+  },
+  {
+   "n": "cikis",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "cikis",
+   "v": 100
+  },
+  {
+   "n": "cikis",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "cikis",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "c",
+   "v": 60
+  },
+  {
+   "n": "epic games launcher",
+   "q": "ch",
+   "v": 60
+  },
+  {
+   "n": "epic games launcher",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "chr",
+   "v": 27
+  },
+  {
+   "n": "epic games launcher",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "cal",
+   "v": 27
+  },
+  {
+   "n": "epic games launcher",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "epic",
+   "v": 90
+  },
+  {
+   "n": "epic games launcher",
+   "q": "launcher",
+   "v": 75
+  },
+  {
+   "n": "epic games launcher",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "ee",
+   "v": 31
+  },
+  {
+   "n": "epic games launcher",
+   "q": "gl",
+   "v": 31
+  },
+  {
+   "n": "epic games launcher",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "epic games launcher",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "c",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "txt",
+   "v": 75
+  },
+  {
+   "n": "notes.txt",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "notes.txt",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "c",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "a",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "c",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "png",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "foto",
+   "v": 0
+  },
+  {
+   "n": "ab",
+   "q": "2024",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "c",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "ch",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "chrome",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "chr",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "vsc",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "vs",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "cal",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "hesap",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "ist",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "cikis",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "epic",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "launcher",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "txt",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "png",
+   "v": 75
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "zz",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "ee",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "gl",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "mkn",
+   "v": 0
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "foto",
+   "v": 90
+  },
+  {
+   "n": "foto_2024.png",
+   "q": "2024",
+   "v": 75
+  }
+ ],
+ "norm": [
+  {
+   "s": "ÇIKIŞ",
+   "v": "cikis"
+  },
+  {
+   "s": "İstanbul",
+   "v": "istanbul"
+  },
+  {
+   "s": "Şu Ğüzel ö",
+   "v": "su guzel o"
+  },
+  {
+   "s": "café",
+   "v": "cafe"
+  },
+  {
+   "s": "Résumé",
+   "v": "resume"
+  },
+  {
+   "s": "ıİiI",
+   "v": "iiii"
+  },
+  {
+   "s": "ABC",
+   "v": "abc"
+  },
+  {
+   "s": "",
+   "v": ""
+  }
+ ],
+ "calc": [
+  {
+   "q": "12*8+4",
+   "v": 100,
+   "s": "100"
+  },
+  {
+   "q": "2^10",
+   "v": 1024,
+   "s": "1024"
+  },
+  {
+   "q": "(1+2)*3",
+   "v": 9,
+   "s": "9"
+  },
+  {
+   "q": "1,5+1",
+   "v": 2.5,
+   "s": "2.5"
+  },
+  {
+   "q": "50%",
+   "v": 0.5,
+   "s": "0.5"
+  },
+  {
+   "q": "10 x 3",
+   "v": 30,
+   "s": "30"
+  },
+  {
+   "q": "12",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "-5",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "abc+1",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "1+",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "-2^2",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "0.1+0.2",
+   "v": 0.3,
+   "s": "0.3"
+  },
+  {
+   "q": "3 ÷ 4",
+   "v": 0.75,
+   "s": "0.75"
+  },
+  {
+   "q": "2**3",
+   "v": 8,
+   "s": "8"
+  },
+  {
+   "q": "7 / 2",
+   "v": 3.5,
+   "s": "3.5"
+  },
+  {
+   "q": "100 - 1",
+   "v": 99,
+   "s": "99"
+  },
+  {
+   "q": "(2+3)%",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "5%3",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "1.5.2",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": ".5+.5",
+   "v": 1,
+   "s": "1"
+  },
+  {
+   "q": "5.+1",
+   "v": 6,
+   "s": "6"
+  },
+  {
+   "q": "--2+1",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "2^-1",
+   "v": 0.5,
+   "s": "0.5"
+  },
+  {
+   "q": "2^3^2",
+   "v": 512,
+   "s": "512"
+  },
+  {
+   "q": "10%+1",
+   "v": 1.1,
+   "s": "1.1"
+  },
+  {
+   "q": "1e3+1",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": " 4 * 4 ",
+   "v": 16,
+   "s": "16"
+  },
+  {
+   "q": "8/0",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "0/0",
+   "v": null,
+   "s": null
+  },
+  {
+   "q": "999999999999*999999999999",
+   "v": 9.99999999998e+23,
+   "s": "9.99999999998e+23"
+  }
+ ]
+}

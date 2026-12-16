@@ -1,4 +1,11 @@
+target/
+target-dev/
+data/
+*.bin
+installer/Output/
+# the Electron build output and packages of 1.x that may still lie around locally
 node_modules/
 dist/
 *.zip
-electron.zip
+# made from a private index by tools/js-fixture (not committed)
+crates/core/tests/fixtures/js_search.json

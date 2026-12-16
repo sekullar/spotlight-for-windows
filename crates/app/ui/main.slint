@@ -1,0 +1,239 @@
+// Spotlight 2.0 window. Same look as the 1.x Electron bar (renderer/style.css): 680 px wide, 64 px search bar,
+// 44 px rows (58 px for the top hit), 30 px footer, blue selection, translucent panel over the system acrylic.
+
+export struct Row {
+    header: bool,
+    group: string,
+    name: string,
+    sub: string,
+    kind-label: string,
+    top: bool,
+    fallback: int,      // 0 file, 1 folder, 2 app, 3 calculator, 4 web, 5 command
+    icon: image,
+    has-icon: bool,
+    y: length,
+    h: length,
+}
+
+export struct Hint { key: string, text: string }
+
+component Fallback inherits Rectangle {
+    in property <int> kind;
+    in property <length> size: 28px;
+    width: size;
+    height: size;
+    // one simple flat tile per kind, like the 1.x vector fallbacks
+    background: kind == 3 ? #ff9f0a : kind == 4 ? #0a7aff : kind == 5 ? #636366 : kind == 2 ? #8e8e93 : kind == 1 ? #5ac8fa : #f2f2f7;
+    border-radius: size * 0.22;
+    border-width: kind == 0 ? 1px : 0px;
+    border-color: #c7c7cc;
+    Text {
+        text: kind == 3 ? "=" : kind == 4 ? "◎" : kind == 5 ? ">_" : kind == 2 ? "▦" : "";
+        color: kind == 3 || kind == 4 || kind == 5 || kind == 2 ? white : transparent;
+        font-size: size * 0.5;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component Bar inherits Window {
+    no-frame: true;
+    background: transparent;
+    always-on-top: true;
+    title: "Spotlight";
+
+    in property <bool> dark: true;
+    in property <string> placeholder: "Spotlight Search";
+    in property <string> status;
+    in property <bool> scanning;
+    in property <[Row]> rows;
+    in property <[Hint]> hints;
+    in property <int> selected: 0;
+    in property <length> content-h: 0px;
+    in property <length> scroll-y: 0px;
+    in property <float> shown: 1.0;
+    in-out property <string> query;
+
+    callback edited(string);
+    callback moved(int);
+    callback activate(int, bool);
+    callback key-up();
+    callback key-down();
+    callback key-enter(bool);
+    callback key-escape();
+    callback key-quick(int);
+
+    public function focus-input() { ti.focus(); }
+
+    property <color> fg: dark ? #ffffffed : #000000e0;
+    property <color> fg2: dark ? #ffffff85 : #00000080;
+    property <color> panel: dark ? #22222466 : #f6f6f880;
+    property <color> line: dark ? #ffffff17 : #00000017;
+    property <color> chip: dark ? #ffffff1a : #00000012;
+    property <color> sel: #0a7aff;
+
+    // everything fades in together (the 1.x pop animation, without the scale)
+    Rectangle {
+        opacity: root.shown;
+        y: (1 - root.shown) * 6px; // a short slide, in place of the 1.x scale pop
+        animate opacity { duration: 140ms; easing: cubic-bezier(0.2, 0.9, 0.25, 1); }
+        animate y { duration: 140ms; easing: cubic-bezier(0.2, 0.9, 0.25, 1); }
+
+        Rectangle { background: root.panel; }
+
+        FocusScope {
+            capture-key-pressed(e) => {
+                if (e.text == Key.UpArrow) { root.key-up(); return accept; }
+                if (e.text == Key.DownArrow) { root.key-down(); return accept; }
+                if (e.text == Key.Return) { root.key-enter(e.modifiers.control); return accept; }
+                if (e.text == Key.Escape) { root.key-escape(); return accept; }
+                if (e.modifiers.alt && e.text >= "1" && e.text <= "9") { root.key-quick(e.text.to-float() - 1); return accept; }
+                reject
+            }
+
+            // ---- search bar (64 px)
+            Rectangle {
+                x: 0px; y: 0px; width: parent.width; height: 64px;
+                // magnifier
+                Path {
+                    x: 20px; y: 19px; width: 26px; height: 26px;
+                    viewbox-width: 24; viewbox-height: 24;
+                    stroke: root.fg2; stroke-width: 2px;
+                    commands: "M 17 10.5 A 6.5 6.5 0 1 1 4 10.5 A 6.5 6.5 0 1 1 17 10.5 M 15.5 15.5 L 21 21";
+                }
+                ti := TextInput {
+                    x: 58px;
+                    y: 0px;
+                    width: parent.width - 58px - 120px;
+                    height: 64px;
+                    vertical-alignment: center;
+                    font-size: 25px;
+                    font-weight: 300;
+                    font-family: "Segoe UI Variable Display";
+                    color: root.fg;
+                    single-line: true;
+                    text <=> root.query;
+                    edited => { root.edited(self.text); }
+                }
+                if root.query == "": Text {
+                    x: 58px; y: 0px; height: 64px;
+                    text: root.placeholder;
+                    font-size: 25px;
+                    font-weight: 300;
+                    font-family: "Segoe UI Variable Display";
+                    color: root.fg2;
+                    vertical-alignment: center;
+                }
+                Text {
+                    x: parent.width - 140px; y: 0px; width: 120px; height: 64px;
+                    text: root.status;
+                    font-size: 12px;
+                    color: root.fg2;
+                    horizontal-alignment: right;
+                    vertical-alignment: center;
+                }
+                if root.scanning: Rectangle {
+                    x: 0px; y: 62px; width: parent.width; height: 2px;
+                    background: #0a7aff55;
+                }
+            }
+
+            // ---- results
+            if root.rows.length > 0: Rectangle {
+                x: 0px; y: 64px; width: parent.width; height: parent.height - 64px;
+                Rectangle { y: 0px; height: 0.5px; background: root.line; }
+                Flickable {
+                    x: 0px; y: 0.5px; width: parent.width; height: parent.height - 0.5px - 30px;
+                    content-height: root.content-h;
+                    content-y: -root.scroll-y;
+                    for r[i] in root.rows: Rectangle {
+                        y: r.y; x: 0px; width: parent.width; height: r.h;
+                        if r.header: Text {
+                            x: 20px; y: 10px;
+                            text: r.group;
+                            font-size: 12px; font-weight: 600;
+                            color: root.fg2;
+                        }
+                        if !r.header: Rectangle {
+                            x: 10px; width: parent.width - 20px; height: r.h;
+                            background: i == root.selected ? root.sel : transparent;
+                            border-radius: 9px;
+                            ta := TouchArea {
+                                moved => { root.moved(i); }
+                                clicked => { root.activate(i, false); }
+                            }
+                            if r.has-icon: Image {
+                                x: 10px; y: (parent.height - self.height) / 2;
+                                source: r.icon;
+                                width: r.top ? 40px : 28px; height: r.top ? 40px : 28px;
+                                image-fit: contain;
+                            }
+                            if !r.has-icon: Fallback {
+                                x: 10px; y: (parent.height - self.height) / 2;
+                                kind: r.fallback;
+                                size: r.top ? 40px : 28px;
+                            }
+                            VerticalLayout {
+                                x: r.top ? 62px : 50px;
+                                width: parent.width - (r.top ? 62px : 50px) - 130px;
+                                alignment: center;
+                                Text {
+                                    text: r.name;
+                                    font-size: r.top ? 16px : 14px;
+                                    font-weight: r.top ? 500 : 400;
+                                    color: i == root.selected ? white : root.fg;
+                                    overflow: elide;
+                                }
+                                if r.sub != "": Text {
+                                    text: r.sub;
+                                    font-size: 11.5px;
+                                    color: i == root.selected ? #ffffffc7 : root.fg2;
+                                    overflow: elide;
+                                }
+                            }
+                            Text {
+                                x: parent.width - 118px; width: 90px; height: parent.height;
+                                text: r.kind-label;
+                                font-size: 12px;
+                                color: i == root.selected ? #ffffffc7 : root.fg2;
+                                horizontal-alignment: right;
+                                vertical-alignment: center;
+                            }
+                            Text {
+                                x: parent.width - 22px; width: 16px; height: parent.height;
+                                text: i == root.selected ? "↵" : "";
+                                font-family: "Segoe UI Symbol";
+                                font-size: 13px;
+                                color: white;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+                        }
+                    }
+                }
+                // ---- footer (30 px)
+                Rectangle {
+                    x: 0px; y: parent.height - 30px; width: parent.width; height: 30px;
+                    Rectangle { y: 0px; height: 0.5px; background: root.line; }
+                    HorizontalLayout {
+                        alignment: center;
+                        spacing: 16px;
+                        for h in root.hints: HorizontalLayout {
+                            spacing: 5px;
+                            alignment: center;
+                            Rectangle {
+                                background: root.chip;
+                                border-radius: 5px;
+                                width: kt.preferred-width + 12px;
+                                height: 20px;
+                                y: 5px;
+                                kt := Text { text: h.key; font-family: "Segoe UI Symbol"; font-size: 11px; color: root.fg2; horizontal-alignment: center; vertical-alignment: center; }
+                            }
+                            Text { text: h.text; font-size: 11.5px; color: root.fg2; vertical-alignment: center; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

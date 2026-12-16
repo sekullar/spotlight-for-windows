@@ -14,17 +14,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
 
-      - run: npm ci
+      - uses: Swatinem/rust-cache@v2
 
-      - run: npx electron-builder --win --publish never
+      - name: Tests
+        run: cargo test --release -p spotlight-core
 
+      - name: Build
+        run: cargo build --release -p spotlight
+
+      - name: Installer
+        shell: pwsh
+        run: |
+          choco install nsis -y --no-progress
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          New-Item -ItemType Directory -Force installer/Output | Out-Null
+          & "${env:ProgramFiles(x86)}\NSIS\makensis.exe" "-DVERSION=$v" "-DSOURCE_EXE=..\target\release\spotlight.exe" installer\spotlight.nsi
+
+      # an installer that is already attached to the release (built by hand and tested) is never replaced
       - uses: softprops/action-gh-release@v2
         with:
-          files: |
-            dist/*.exe
-            dist/latest.yml
+          files: installer/Output/*.exe
+          overwrite_files: false

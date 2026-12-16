@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight</title>
+<style>
+:root { --fg: rgba(0,0,0,.88); --fg2: rgba(0,0,0,.55); --bg: #f4f4f6; --card: #fff; --line: rgba(0,0,0,.1); --accent: #0a7aff; --ok: #30b350; --bad: #e0883a; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: rgba(255,255,255,.93); --fg2: rgba(255,255,255,.55); --bg: #1e1e20; --card: #2a2a2d; --line: rgba(255,255,255,.1); }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 22px; background: var(--bg); color: var(--fg);
+  font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+h2 { margin: 22px 0 14px; font-size: 18px; font-weight: 600; }
+h2:first-child { margin-top: 0; }
+.opt { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--card); border: .5px solid var(--line); border-radius: 10px; cursor: pointer; margin-bottom: 10px; }
+.opt input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--accent); }
+.opt b { display: block; font-size: 14px; font-weight: 600; }
+.opt span { display: block; margin-top: 3px; color: var(--fg2); line-height: 1.4; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; background: var(--card); border: .5px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+.row b { font-size: 14px; font-weight: 600; }
+select, input[type=text] { padding: 7px 10px; border-radius: 8px; border: .5px solid var(--line); background: var(--bg); color: inherit; font: inherit; }
+.note { display: flex; align-items: center; gap: 8px; margin: 2px 4px 10px; color: var(--fg2); line-height: 1.4; }
+.note i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+.note.ok i { background: var(--ok); }
+[hidden] { display: none !important; }
+.field { display: block; margin-top: 6px; }
+.field b { display: block; margin-bottom: 6px; font-weight: 600; }
+.field input { width: 100%; }
+.field small { display: block; margin-top: 6px; color: var(--fg2); }
+</style>
+</head>
+<body>
+<h2 id="hGeneral"></h2>
+<label class="row"><b id="lLang"></b><select id="lang"></select></label>
+<label class="opt"><input type="checkbox" id="auto"><div><b id="tAuto"></b><span id="dAuto"></span></div></label>
+
+<h2 id="hKeys"></h2>
+<label class="opt"><input type="checkbox" id="win"><div><b id="tWin"></b><span id="dWin"></span></div></label>
+<div class="note" id="winState" hidden><i></i><span></span></div>
+
+<h2 id="hDb"></h2>
+<label class="opt"><input type="checkbox" id="db"><div><b id="tDb"></b><span id="dDb"></span></div></label>
+<div class="note" id="dbState" hidden><i></i><span></span></div>
+<label class="field" id="tokenRow" hidden><b id="tToken"></b><input type="text" id="token" spellcheck="false" autocomplete="off"><small id="hToken"></small></label>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const base = '/' + location.pathname.split('/')[1];
+let S = null, probeT = 0, loading = false;
+
+async function rpc(channel, arg) {
+  const r = await fetch(base + '/rpc', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ channel, args: arg === undefined ? [] : [arg] }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'error');
+  return j.result;
+}
+
+async function probe() {
+  if (!S || !$('db').checked) return;
+  const found = await rpc('cfg:probe').catch(() => false);
+  $('dbState').classList.toggle('ok', !!found);
+  $('dbState').querySelector('span').textContent = found ? S.dbFound : S.dbMissing;
+}
+
+function paint() {
+  $('dbState').hidden = $('tokenRow').hidden = !$('db').checked;
+  probe();
+}
+
+async function load() {
+  loading = true;
+  const c = await rpc('cfg:get');
+  S = c.strings;
+  document.title = S.title;
+  $('hGeneral').textContent = S.general;
+  $('lLang').textContent = S.language;
+  const sel = $('lang');
+  sel.textContent = '';
+  for (const l of c.languages) { const o = document.createElement('option'); o.value = l.code; o.textContent = l.name; sel.append(o); }
+  sel.value = c.lang;
+  $('tAuto').textContent = S.autostart; $('dAuto').textContent = S.autostartDesc; $('auto').checked = !!c.autostart;
+  $('hKeys').textContent = S.keys;
+  $('tWin').textContent = S.winToggle; $('dWin').textContent = S.winDesc; $('win').checked = !!c.winKey;
+  const bad = c.winKey && !c.winKeyActive;
+  $('winState').hidden = !bad;
+  if (bad) $('winState').querySelector('span').textContent = S.winInactive;
+  $('hDb').textContent = S.dbHeading;
+  $('tDb').textContent = S.dbToggle; $('dDb').textContent = S.dbDesc; $('db').checked = !!c.dynamicBar;
+  $('tToken').textContent = S.dbToken; $('hToken').textContent = S.dbTokenHint;
+  if (document.activeElement !== $('token')) $('token').value = c.dynamicBarToken || '';
+  loading = false;
+  paint();
+}
+
+async function set(patch) { if (loading) return; await rpc('cfg:set', patch); await load(); }
+$('lang').addEventListener('change', () => set({ lang: $('lang').value }));
+$('auto').addEventListener('change', () => set({ autostart: $('auto').checked }));
+$('win').addEventListener('change', () => set({ winKey: $('win').checked }));
+$('db').addEventListener('change', () => set({ dynamicBar: $('db').checked }));
+$('token').addEventListener('input', () => {
+  rpc('cfg:set', { dynamicBarToken: $('token').value });
+  clearTimeout(probeT);
+  probeT = setTimeout(probe, 500);
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+setInterval(() => { if (!document.hidden && document.activeElement !== $('token')) load().catch(() => {}); }, 4000);
+load();
+</script>
+</body>
+</html>
