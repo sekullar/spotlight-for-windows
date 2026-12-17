@@ -345,6 +345,8 @@ struct DynLink {
     port: u16,
     #[serde(default)]
     token: String,
+    #[serde(default)]
+    pid: u32,
 }
 
 fn dynbar_link() -> Option<DynLink> {
@@ -359,6 +361,10 @@ pub fn dynbar_request(method: &str, path: &str, body: Option<&str>, user_token: 
     use std::net::{SocketAddr, TcpStream};
     use std::time::Duration;
     let link = dynbar_link();
+    // no link file, or the process that wrote it is gone: nobody to ask (a refused local connection takes ~2 s on Windows)
+    if !link.as_ref().is_some_and(|l| crate::winapi::process_alive(l.pid)) {
+        return None;
+    }
     let port = link.as_ref().map(|l| l.port).unwrap_or(47800);
     let token = if !user_token.is_empty() { user_token.to_string() } else { link.map(|l| l.token).unwrap_or_default() };
     let addr: SocketAddr = format!("127.0.0.1:{}", port).parse().ok()?;

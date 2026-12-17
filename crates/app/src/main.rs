@@ -371,6 +371,28 @@ fn main() {
         });
     }
 
+    if let Some(n) = std::env::var("SP_LOOP").ok().and_then(|v| v.parse::<u32>().ok()) {
+        let (w, st, ld) = (ui.as_weak(), state.clone(), loader.clone());
+        let count = std::rc::Rc::new(std::cell::Cell::new(0u32));
+        let timer = slint::Timer::default();
+        timer.start(slint::TimerMode::Repeated, std::time::Duration::from_millis(1200), move || {
+            if let Some(ui) = w.upgrade() {
+                count.set(count.get() + 1);
+                if count.get() > n * 2 {
+                    let _ = slint::quit_event_loop();
+                    return;
+                }
+                if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(std::env::temp_dir().join("sp-trace.txt")) {
+                    use std::io::Write;
+                    let wall = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() % 100000).unwrap_or(0);
+                    let _ = writeln!(f, "[{:>5}] ---- toggle {}", wall, count.get());
+                }
+                toggle_bar(&ui, &st, &ld);
+            }
+        });
+        std::mem::forget(timer);
+    }
+
     slint::run_event_loop_until_quit().unwrap();
     api::remove_link();
     hub::remove_announcement();
@@ -455,6 +477,14 @@ fn post_summon() {
     });
 }
 
+fn toggle_bar_local(ui: &Bar, state: &Shared, loader: &Arc<icons::IconLoader>) {
+    if state.borrow().visible {
+        hide(ui, state);
+    } else {
+        show(ui, state, loader);
+    }
+}
+
 fn toggle_bar(ui: &Bar, state: &Shared, loader: &Arc<icons::IconLoader>) {
     if state.borrow().visible {
         hide(ui, state);
@@ -483,7 +513,18 @@ fn toggle_bar(ui: &Bar, state: &Shared, loader: &Arc<icons::IconLoader>) {
     });
 }
 
+fn trace(label: &str, t0: std::time::Instant) {
+    if std::env::var_os("SP_TRACE").is_some() {
+        use std::io::Write;
+        if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(std::env::temp_dir().join("sp-trace.txt")) {
+            let wall = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() % 100000).unwrap_or(0);
+            let _ = writeln!(f, "[{:>5}] {:>7.2} ms  {}", wall, t0.elapsed().as_secs_f64() * 1000.0, label);
+        }
+    }
+}
+
 fn show(ui: &Bar, state: &Shared, _loader: &Arc<icons::IconLoader>) {
+    let t0 = std::time::Instant::now();
     let dark = winapi::dark_theme();
     ui.set_dark(dark);
     ui.set_query(SharedString::new());
@@ -506,7 +547,9 @@ fn show(ui: &Bar, state: &Shared, _loader: &Arc<icons::IconLoader>) {
     let py = wy + (wh as f32 * 0.22).round() as i32;
     ui.window().set_position(slint::PhysicalPosition::new(px, py));
     ui.window().set_size(slint::LogicalSize::new(WIDTH, BAR));
+    trace("before show", t0);
     ui.show().unwrap();
+    trace("ui.show done", t0);
     ui.window().with_winit_window(|w: &winit::window::Window| {
         use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
         if let Ok(h) = w.window_handle() {
@@ -516,8 +559,10 @@ fn show(ui: &Bar, state: &Shared, _loader: &Arc<icons::IconLoader>) {
         }
         w.focus_window();
     });
+    trace("backdrop+focus done", t0);
     ui.set_shown(1.0);
     ui.invoke_focus_input();
+    trace("show() end", t0);
 }
 
 fn hide(ui: &Bar, state: &Shared) {

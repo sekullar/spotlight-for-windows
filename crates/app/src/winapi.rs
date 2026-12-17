@@ -167,3 +167,19 @@ pub fn trim_memory() {
         let _ = EmptyWorkingSet(GetCurrentProcess());
     }
 }
+
+/// Whether a process with this id is still running. A connection to a closed local port takes about 2 s to be refused on Windows,
+/// so callers check this first instead of trying to connect.
+pub fn process_alive(pid: u32) -> bool {
+    use windows::Win32::System::Threading::{GetExitCodeProcess, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION};
+    if pid == 0 {
+        return false;
+    }
+    unsafe {
+        let Ok(h) = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid) else { return false };
+        let mut code = 0u32;
+        let ok = GetExitCodeProcess(h, &mut code).is_ok();
+        let _ = CloseHandle(h);
+        ok && code == 259 // STILL_ACTIVE
+    }
+}
