@@ -20,7 +20,7 @@ Version 2.0 is a rewrite of the Electron app (1.x, branch [`v1`](../../tree/v1))
 - **What gets indexed:** every app the Start menu lists (classic and Microsoft Store), desktop shortcuts including game launchers, and files in Desktop, Documents, Downloads, Pictures, Music and Videos.
 - **Calculator:** type `12*8+4` and press Enter to copy the result.
 - **Commands:** `quit` and `rescan`.
-- **Keys:** Alt+Space (Ctrl+Space when Alt+Space is taken), optionally the Windows key on its own (Win+E, Win+D and the other combinations keep working), Up/Down, Enter, Ctrl+Enter (show in folder), Alt+1-9, Esc.
+- **Keys:** Alt+Space (Ctrl+Space when Alt+Space is taken), optionally the Windows key on its own (Win+E, Win+D and the other combinations keep working), Up/Down, Enter, Ctrl+Enter or Ctrl+O (show in folder), Ctrl+Shift+Enter (run as administrator), Alt+1-9, Esc.
 - **Dynamic Bar integration:** the hotkey can open the search inside Dynamic Bar, which uses this app's index and results (see [Local API](#local-api)).
 - **Sentinel Hub:** the settings page shows up in Sentinel Hub, and the Hub's Spotlight view searches through this app.
 - **Languages:** English and Türkçe, from the tray menu or the settings page.

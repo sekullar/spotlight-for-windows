@@ -173,7 +173,7 @@ pub fn start(api: Api) -> Option<(u16, String)> {
                                 "placeholder": st.placeholder,
                                 "scanning": st.scanning,
                                 "itemsReady": st.items_ready,
-                                "footer": {"open": st.footer[0], "reveal": st.footer[1], "quick": st.footer[2], "close": st.footer[3]},
+                                "footer": {"open": st.footer[0], "reveal": st.footer[1], "quick": st.footer[2], "close": st.footer[3], "admin": st.footer[4]},
                                 "locale": st.locale,
                             }
                         }),
@@ -462,7 +462,7 @@ pub fn js_strings(api: &Api) -> serde_json::Value {
     serde_json::json!({
         "placeholder": st.placeholder, "scanning": st.scanning, "itemsReady": st.items_ready, "copyHint": st.copy_hint,
         "locale": st.locale, "cmdQuit": st.cmd_quit, "cmdRescan": st.cmd_rescan,
-        "footer": {"open": st.footer[0], "reveal": st.footer[1], "quick": st.footer[2], "close": st.footer[3]},
+        "footer": {"open": st.footer[0], "reveal": st.footer[1], "quick": st.footer[2], "close": st.footer[3], "admin": st.footer[4]},
     })
 }
 

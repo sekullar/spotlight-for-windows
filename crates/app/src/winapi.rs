@@ -39,6 +39,17 @@ pub fn shell_open(target: &str) {
     }
 }
 
+/// Opens with the "runas" verb: Windows shows the UAC prompt. Folders and non-launchable targets just open normally.
+pub fn shell_runas(target: &str) {
+    if std::path::Path::new(target).is_dir() {
+        return shell_open(target);
+    }
+    unsafe {
+        let t = wide(target);
+        ShellExecuteW(None, w!("runas"), PCWSTR(t.as_ptr()), PCWSTR::null(), PCWSTR::null(), SW_SHOWNORMAL);
+    }
+}
+
 pub fn reveal(path: &str) {
     unsafe {
         let args = wide(&format!("/select,\"{}\"", path));

@@ -13,7 +13,7 @@ pub struct Strings {
     pub cmd_rescan: &'static str,
     pub kind: [&'static str; 7], // app folder doc image audio video other
     pub group: [&'static str; 11], // top apps folders docs images audio videos other calc cmd web
-    pub footer: [&'static str; 4], // open reveal quick close
+    pub footer: [&'static str; 5], // open reveal quick close admin
     pub tooltip: &'static str,
     pub tray_open: &'static str,
     pub tray_rescan: &'static str,
@@ -41,7 +41,7 @@ pub static EN: Strings = Strings {
     cmd_rescan: "Rescan system",
     kind: ["Application", "Folder", "Document", "Image", "Music", "Video", "File"],
     group: ["Top Hit", "Applications", "Folders", "Documents", "Images", "Music", "Videos", "Other Files", "Calculator", "Command", "Web"],
-    footer: ["Open", "Show in folder", "Quick select", "Close"],
+    footer: ["Open", "Show in folder", "Quick select", "Close", "Run as admin"],
     tooltip: "Spotlight",
     tray_open: "Open",
     tray_rescan: "Rescan system",
@@ -69,7 +69,7 @@ pub static TR: Strings = Strings {
     cmd_rescan: "Sistemi yeniden tara",
     kind: ["Uygulama", "Klasör", "Belge", "Görsel", "Müzik", "Video", "Dosya"],
     group: ["En İyi Sonuç", "Uygulamalar", "Klasörler", "Belgeler", "Görseller", "Müzik", "Videolar", "Diğer Dosyalar", "Hesap Makinesi", "Komut", "Web"],
-    footer: ["Aç", "Klasörde göster", "Hızlı seç", "Kapat"],
+    footer: ["Aç", "Klasörde göster", "Hızlı seç", "Kapat", "Yönetici olarak aç"],
     tooltip: "Spotlight Clone",
     tray_open: "Aç",
     tray_rescan: "Sistemi yeniden tara",

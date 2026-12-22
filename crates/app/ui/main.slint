@@ -56,10 +56,10 @@ export component Bar inherits Window {
 
     callback edited(string);
     callback moved(int);
-    callback activate(int, bool);
+    callback activate(int, int);
     callback key-up();
     callback key-down();
-    callback key-enter(bool);
+    callback key-enter(int);
     callback key-escape();
     callback key-quick(int);
 
@@ -85,7 +85,8 @@ export component Bar inherits Window {
             capture-key-pressed(e) => {
                 if (e.text == Key.UpArrow) { root.key-up(); return accept; }
                 if (e.text == Key.DownArrow) { root.key-down(); return accept; }
-                if (e.text == Key.Return) { root.key-enter(e.modifiers.control); return accept; }
+                if (e.text == Key.Return) { root.key-enter(e.modifiers.control && e.modifiers.shift ? 2 : (e.modifiers.control ? 1 : 0)); return accept; }
+                if (e.modifiers.control && (e.text == "o" || e.text == "O")) { root.key-enter(1); return accept; }
                 if (e.text == Key.Escape) { root.key-escape(); return accept; }
                 if (e.modifiers.alt && e.text >= "1" && e.text <= "9") { root.key-quick(e.text.to-float() - 1); return accept; }
                 reject
@@ -160,7 +161,7 @@ export component Bar inherits Window {
                             border-radius: 9px;
                             ta := TouchArea {
                                 moved => { root.moved(i); }
-                                clicked => { root.activate(i, false); }
+                                clicked => { root.activate(i, 0); }
                             }
                             if r.has-icon: Image {
                                 x: 10px; y: (parent.height - self.height) / 2;

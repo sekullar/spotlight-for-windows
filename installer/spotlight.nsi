@@ -10,7 +10,7 @@ Unicode true
 !include "FileFunc.nsh"
 
 !ifndef VERSION
-  !define VERSION "2.0.1"
+  !define VERSION "2.0.2"
 !endif
 !ifndef SOURCE_EXE
   !define SOURCE_EXE "..\target\release\spotlight.exe"

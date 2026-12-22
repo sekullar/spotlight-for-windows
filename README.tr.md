@@ -20,7 +20,7 @@ Windows 11 için macOS Spotlight tarzı bir başlatıcı, Rust ile yazıldı. Bi
 - **İndekslenenler:** Başlat menüsündeki her uygulama (klasik ve Microsoft Store), oyun başlatıcıları dahil masaüstü kısayolları, Masaüstü, Belgeler, İndirilenler, Resimler, Müzik ve Videolar klasörlerindeki dosyalar.
 - **Hesap makinesi:** `12*8+4` yaz, Enter ile sonucu kopyala.
 - **Komutlar:** `quit` ve `rescan`.
-- **Tuşlar:** Alt+Space (kullanımdaysa Ctrl+Space), isteğe bağlı olarak tek başına Windows tuşu (Win+E, Win+D gibi birleşik kısayollar çalışmaya devam eder), Yukarı/Aşağı, Enter, Ctrl+Enter (klasörde göster), Alt+1-9, Esc.
+- **Tuşlar:** Alt+Space (kullanımdaysa Ctrl+Space), isteğe bağlı olarak tek başına Windows tuşu (Win+E, Win+D gibi birleşik kısayollar çalışmaya devam eder), Yukarı/Aşağı, Enter, Ctrl+Enter ya da Ctrl+O (klasörde göster), Ctrl+Shift+Enter (yönetici olarak aç), Alt+1-9, Esc.
 - **Dynamic Bar entegrasyonu:** kısayol aramayı Dynamic Bar içinde açabilir, Dynamic Bar bu uygulamanın indeksini ve sonuçlarını kullanır ([Yerel API](#yerel-api)).
 - **Sentinel Hub:** ayar sayfası Sentinel Hub'da görünür, Hub'ın Spotlight görünümü aramayı bu uygulamadan yapar.
 - **Diller:** English ve Türkçe, tepsi menüsünden ya da ayar sayfasından.

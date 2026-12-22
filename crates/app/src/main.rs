@@ -248,10 +248,10 @@ fn main() {
     }
     {
         let (weak, state) = (ui.as_weak(), state.clone());
-        ui.on_activate(move |row, reveal| {
+        ui.on_activate(move |row, mode| {
             let hit = state.borrow().row_hit.get(row as usize).copied().flatten();
             if let (Some(h), Some(ui)) = (hit, weak.upgrade()) {
-                activate(&ui, &state, h, reveal);
+                activate(&ui, &state, h, mode);
             }
         });
     }
@@ -278,14 +278,14 @@ fn main() {
     }
     {
         let (weak, state) = (ui.as_weak(), state.clone());
-        ui.on_key_enter(move |ctrl| {
+        ui.on_key_enter(move |mode| {
             let (n, sel) = {
                 let s = state.borrow();
                 (s.hits.len(), s.sel)
             };
             if n > 0 {
                 if let Some(ui) = weak.upgrade() {
-                    activate(&ui, &state, sel, ctrl);
+                    activate(&ui, &state, sel, mode);
                 }
             }
         });
@@ -309,7 +309,7 @@ fn main() {
             let n = n as usize;
             let ok = n < state.borrow().hits.len();
             if let (true, Some(ui)) = (ok, weak.upgrade()) {
-                activate(&ui, &state, n, false);
+                activate(&ui, &state, n, 0);
             }
         });
     }
@@ -412,7 +412,7 @@ thread_local! {
 fn apply_strings(ui: &Bar, state: &Shared) {
     let s = state.borrow();
     ui.set_placeholder(s.strings.placeholder.into());
-    let hints: Vec<Hint> = [("↵", s.strings.footer[0]), ("Ctrl+↵", s.strings.footer[1]), ("Alt+1-9", s.strings.footer[2]), ("Esc", s.strings.footer[3])]
+    let hints: Vec<Hint> = [("↵", s.strings.footer[0]), ("Ctrl+↵", s.strings.footer[1]), ("Ctrl+⇧+↵", s.strings.footer[4]), ("Alt+1-9", s.strings.footer[2]), ("Esc", s.strings.footer[3])]
         .iter()
         .map(|(k, t)| Hint { key: (*k).into(), text: (*t).into() })
         .collect();
@@ -726,7 +726,8 @@ fn sync_selection(ui: &Bar, state: &Shared) {
     }
 }
 
-fn activate(ui: &Bar, state: &Shared, hit: usize, reveal: bool) {
+/// mode: 0 open, 1 show in folder, 2 run as administrator
+fn activate(ui: &Bar, state: &Shared, hit: usize, mode: i32) {
     let h = state.borrow().hits.get(hit).cloned();
     let Some(h) = h else { return };
     hide(ui, state);
@@ -753,8 +754,10 @@ fn activate(ui: &Bar, state: &Shared, hit: usize, reveal: bool) {
                 (path, s.data.clone())
             };
             let _ = data;
-            if reveal && !path.starts_with("shell:") {
+            if mode == 1 && !path.starts_with("shell:") {
                 winapi::reveal(&path);
+            } else if mode == 2 && !path.starts_with("shell:") {
+                winapi::shell_runas(&path);
             } else {
                 winapi::shell_open(&path);
             }
